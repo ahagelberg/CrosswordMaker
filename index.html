@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bildkryss Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Toolbar -->
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <span class="app-title">✏️ Bildkryss Maker</span>
+        <div class="tool-group">
+          <button id="btn-undo" class="tool-btn" title="Ångra (Ctrl+Z)">↩ Ångra</button>
+          <button id="btn-redo" class="tool-btn" title="Gör om (Ctrl+Y)">↪ Gör om</button>
+        </div>
+        <div class="tool-group">
+          <button id="btn-save" class="tool-btn" title="Spara">💾 Spara</button>
+          <button id="btn-open" class="tool-btn" title="Öppna">📂 Öppna</button>
+        </div>
+        <div class="tool-group">
+          <button id="btn-print-puzzle" class="tool-btn" title="Skriv ut pussel (utan bokstäver)">🖨 Pussel</button>
+          <button id="btn-print-key" class="tool-btn" title="Skriv ut facit (med bokstäver)">🖨 Facit</button>
+        </div>
+        <div class="tool-group">
+          <button id="btn-resize" class="tool-btn" title="Ändra rutnätstorlek">📐 Storlek</button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button id="btn-metadata" class="tool-btn" title="Pusselinfo">ℹ️ Info</button>
+      </div>
+    </header>
+
+    <!-- Main area -->
+    <main class="main-area">
+      <!-- Grid container -->
+      <div class="grid-container">
+        <div id="grid-host">
+          <div id="puzzle-title" class="puzzle-title" contenteditable="true" spellcheck="false"
+               data-placeholder="Klicka för att skriva titel"></div>
+          <div id="clue-popup" class="clue-popup hidden">
+            <input id="clue-input" type="text" autocomplete="off" spellcheck="false" placeholder="Ledtråd">
+            <button id="clue-ok" class="clue-btn clue-ok" type="button" title="Spara">✓</button>
+            <button id="clue-cancel" class="clue-btn clue-cancel" type="button" title="Avbryt">✗</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side panel: word selection info. Cell editing is done via the
+           right-click context menu, not here. -->
+      <aside class="side-panel">
+        <section class="panel-section">
+          <h3>Valt ord</h3>
+          <div id="word-info" class="word-info">—</div>
+          <div id="word-mode" class="word-mode"></div>
+          <div id="word-clue" class="word-clue"></div>
+        </section>
+
+        <section class="panel-section">
+          <h3>Vald ruta</h3>
+          <div id="cell-info" class="cell-info">Ingen ruta vald</div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Context menu -->
+  <div id="context-menu" class="context-menu hidden"></div>
+
+  <!-- Metadata modal -->
+  <div id="metadata-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Pusselinfo</h2>
+      <label>Titel
+        <input type="text" id="meta-title">
+      </label>
+      <label>Författare
+        <input type="text" id="meta-author">
+      </label>
+      <label>Beskrivning
+        <textarea id="meta-description" rows="3"></textarea>
+      </label>
+      <label>Språk
+        <select id="meta-language">
+          <option value="sv">Svenska</option>
+          <option value="en">English</option>
+          <option value="no">Norsk</option>
+          <option value="da">Dansk</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button id="meta-cancel" class="tool-btn">Avbryt</button>
+        <button id="meta-save" class="tool-btn primary">Spara</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resize modal -->
+  <div id="resize-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Ändra rutnätstorlek</h2>
+      <p class="warning" id="resize-warning" style="display:none">⚠️ Minskning kan förlora data!</p>
+      <label>Kolumner
+        <input type="number" id="resize-cols" min="1" max="60">
+      </label>
+      <label>Rader
+        <input type="number" id="resize-rows" min="1" max="60">
+      </label>
+      <div class="modal-actions">
+        <button id="resize-cancel" class="tool-btn">Avbryt</button>
+        <button id="resize-apply" class="tool-btn primary">Tillämpa</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "bildkryss-maker",
+  "version": "0.1.0",
+  "description": "A Swedish-style bildkryss (picture crossword) maker web app",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check js/cells.js && node --check js/grid.js && node --check js/rules/terminators.js && node --check js/rules/wordselection.js && node --check js/rules/clueLink.js && node --check js/rules/letterflow.js && node --check js/renderer.js && node --check js/editor.js && node --check js/storage.js && node --check js/export.js && node --check js/main.js && echo ALL_OK"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

@@ -1,0 +1,463 @@
+/* styles.css — editor + layout */
+
+:root {
+  --bg: #f4f5f7;
+  --panel-bg: #ffffff;
+  --border: #e0e2e6;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --accent: #2f6fed;
+  --accent-light: #e8efff;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* --- Toolbar --- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--panel-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  z-index: 10;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.app-title {
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.tool-group {
+  display: flex;
+  gap: 4px;
+}
+
+.tool-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.tool-btn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+
+.tool-btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.tool-btn.primary:hover {
+  background: #2458c4;
+}
+
+.tool-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* --- Main area --- */
+.main-area {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.grid-container {
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#grid-host {
+  position: relative;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px;
+  display: inline-block;
+}
+
+/* Editable title above the crossword. */
+.puzzle-title {
+  font-family: "Caveat", cursive;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text);
+  padding: 2px 8px 10px;
+  min-width: 120px;
+  outline: none;
+  border-radius: 4px;
+  cursor: text;
+}
+.puzzle-title:empty::before {
+  content: attr(data-placeholder);
+  color: var(--muted);
+  font-weight: 400;
+  opacity: 0.7;
+}
+.puzzle-title:focus {
+  background: var(--accent-light);
+}
+
+.grid-svg {
+  display: block;
+  cursor: crosshair;
+}
+
+/* Clue editor popup: a small floating box shown when a clue cell is selected.
+   It contains an input for the clue text and two buttons (✓ save, ✗ cancel).
+   It is positioned by JS near the clue cell and disappears on click elsewhere,
+   ESC, or ENTER. It uses the app's accent tint so it stands out against the
+   white grid. */
+.clue-popup {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.clue-popup.hidden {
+  display: none;
+}
+
+.clue-popup input {
+  width: 140px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+  padding: 3px 6px;
+  outline: none;
+  background: #fff;
+}
+
+.clue-popup input:focus {
+  border-color: var(--accent);
+}
+
+.clue-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+/* Accept (✓) is green, cancel (✗) is red. */
+.clue-ok {
+  background: #1a7f37;
+}
+.clue-ok:hover {
+  background: #14632b;
+}
+
+.clue-cancel {
+  background: #c62828;
+}
+.clue-cancel:hover {
+  background: #a02020;
+}
+
+/* --- Side panel --- */
+.side-panel {
+  width: 300px;
+  background: var(--panel-bg);
+  border-left: 1px solid var(--border);
+  padding: 16px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.panel-section {
+  margin-bottom: 20px;
+}
+
+.panel-section h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.cell-info, .word-info {
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 10px;
+  min-height: 40px;
+}
+
+.word-info {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+}
+
+.word-mode {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.word-clue {
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+.properties {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prop-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prop-group label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.prop-group select,
+.prop-group input[type="text"],
+.prop-group textarea {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  width: 100%;
+}
+
+.prop-group textarea {
+  resize: vertical;
+}
+
+.prop-group select:focus,
+.prop-group input:focus,
+.prop-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Color swatches */
+.color-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.color-swatch.selected {
+  border-color: var(--accent);
+}
+
+.color-swatch.none {
+  background: #fff;
+  border: 1px dashed var(--border);
+}
+
+/* --- Context menu --- */
+.context-menu {
+  position: fixed;
+  z-index: 1000;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  min-width: 180px;
+  padding: 4px;
+}
+
+.context-menu.hidden {
+  display: none;
+}
+
+.context-menu .menu-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.context-menu .menu-item:hover {
+  background: var(--accent-light);
+}
+
+.context-menu .menu-separator {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 8px;
+}
+
+.context-menu .menu-label {
+  padding: 6px 12px 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.context-menu .menu-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  margin: 3px 3px 3px 12px;
+}
+
+.context-menu .menu-swatch:hover {
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+/* --- Modal --- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: 360px;
+  max-width: 90vw;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.modal-content label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.warning {
+  color: #c0392b;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+/* --- SVG text styles --- */
+.solution-letter {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  fill: #1f2430;
+}
+
+.clue-text {
+  font-family: 'Caveat', cursive;
+  font-size: 11px;
+  fill: #1f2430;
+}
+
+.image-credit {
+  font-family: 'Caveat', cursive;
+  font-size: 10px;
+  fill: #fff;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.6);
+  stroke-width: 2px;
+}
